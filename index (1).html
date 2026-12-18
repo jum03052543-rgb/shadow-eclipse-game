@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เกมลากคำ: เงาและอุปราคา ป.6</title>
+<meta name="claude:search" content="เกมการศึกษาสำหรับนักเรียนชั้นประถมศึกษาปีที่ 6 เรื่องเงาและอุปราคา มี 20 ข้อ ผู้เล่นลากคำตอบจากตัวเลือกไปวางในช่องว่างของประโยคให้ถูกต้อง มีคะแนนและตัวการ์ตูนอีโมจิสีสดใส คล้ายเกมเติมคำหรือแบบทดสอบออนไลน์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#a9dcff;--bg2:#e6f5ff;--ink:#1f2a5c;--card:#fffdf7;--slot:#fff3c4;--ok:#3ccf7e;--bad:#ff6b6b;--track:#ffffff99;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b2552;--bg2:#2a1f4f;--ink:#f1f3ff;--card:#252d63;--slot:#3a3f78;--track:#ffffff22}}
+:root[data-theme="dark"]{--bg1:#1b2552;--bg2:#2a1f4f;--ink:#f1f3ff;--card:#252d63;--slot:#3a3f78;--track:#ffffff22}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Kanit','Noto Sans Thai','Sarabun',system-ui,sans-serif;font-size:20px}
+main{max-width:860px;margin:0 auto;padding:20px 18px 48px;position:relative}
+.top{display:flex;align-items:center;gap:14px}
+.badge{background:#ff8a3d;color:#1f2a5c;font-weight:600;padding:6px 22px;border-radius:40px;font-size:22px;white-space:nowrap}
+.bar{flex:1;height:16px;background:var(--track);border-radius:10px;overflow:hidden;border:3px solid var(--ink)}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.score{font-weight:600;white-space:nowrap}
+.toy{font-size:84px;text-align:center;margin:14px 0 4px;line-height:1.1}
+.hint{text-align:center;margin:0 0 14px;opacity:.85;font-size:18px}
+.card{background:var(--card);border:5px solid var(--ink);border-radius:32px;padding:30px 28px;font-size:clamp(24px,4.6vw,38px);line-height:2.1;font-weight:600}
+.slot{display:inline-block;min-width:7.5em;min-height:1.6em;line-height:1.5;padding:0 14px;vertical-align:middle;border:4px dashed var(--ink);border-radius:20px;background:var(--slot);text-align:center;transition:background .2s}
+.slot.over{background:#ffe27a;transform:scale(1.04)}
+.slot.ok{border-style:solid;background:var(--ok);color:#12351f}
+.slot.bad{border-style:solid;background:var(--bad);color:#3b0b0b;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tray{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.chip{font:inherit;font-weight:600;font-size:clamp(20px,3.6vw,28px);color:#1f2a5c;border:4px solid #1f2a5c;border-radius:24px;padding:16px 14px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip:nth-child(1){background:#ffe27a}.chip:nth-child(2){background:#ffb3c6}.chip:nth-child(3){background:#9ee8bd}.chip:nth-child(4){background:#a6d8ff}
+.chip:focus-visible,.btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.chip.lift{opacity:.35}.chip.used{opacity:.25;pointer-events:none}.chip.wrong{background:var(--bad);opacity:.6;pointer-events:none}.chip.right{outline:6px solid var(--ok);pointer-events:none}
+.ghost{position:fixed;z-index:9;pointer-events:none;margin:0;cursor:grabbing;box-shadow:0 10px 0 #0003;transform:rotate(-4deg)}
+.fb{min-height:2.4em;text-align:center;font-weight:600;margin:18px 0 8px;font-size:24px}
+.btn{display:block;margin:0 auto;font:inherit;font-weight:600;font-size:26px;background:#ff8a3d;color:#1f2a5c;border:4px solid #1f2a5c;border-radius:40px;padding:12px 44px;cursor:pointer}
+.btn[hidden]{display:none}
+.end{text-align:center}.end .toy{font-size:120px}.end h1{font-size:44px;margin:6px 0}.end p{font-size:26px;margin:8px 0 24px}.inp{font:inherit;font-size:28px;width:min(100%,420px);padding:12px 20px;border:4px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);text-align:center}.end .sv2{font-size:18px;margin:10px 0}.tw{overflow-x:auto;margin:12px 0}.tb{border-collapse:collapse;margin:0 auto;font-size:18px;text-align:left;background:var(--card)}.tb th,.tb td{border:2px solid var(--ink);padding:6px 12px;white-space:nowrap}.tb td.ls{white-space:normal;min-width:150px}.btn.alt{background:var(--card);font-size:20px;padding:8px 28px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Q=[
+["เงาเกิดขึ้นเมื่อแสงส่องไปกระทบ __ ที่ขวางทางเดินของแสง",["วัตถุโปร่งใส","วัตถุทึบแสง","กระจกใส","น้ำใส"],1,"🔦🧍"],
+["แสงเดินทางเป็น __",["เส้นโค้ง","เส้นซิกแซก","เส้นตรง","วงกลม"],2,"🌞➡️"],
+["วัตถุที่แสงผ่านได้เกือบทั้งหมด จนมองเห็นสิ่งของอีกด้านได้ชัดเจน เรียกว่า __",["วัตถุโปร่งใส","วัตถุโปร่งแสง","วัตถุทึบแสง","ต้นกำเนิดแสง"],0,"🪟✨"],
+["กระดาษไขเป็นวัตถุ __ เพราะแสงผ่านได้บางส่วน",["ทึบแสง","โปร่งใส","เรืองแสง","โปร่งแสง"],3,"📜💡"],
+["ส่วนของเงาที่มืดสนิท เพราะแสงส่องไปไม่ถึง เรียกว่า __",["เงามัว","เงามืด","เงาจาง","เงาสะท้อน"],1,"🌑🐱"],
+["ส่วนของเงาที่มีแสงส่องถึงบางส่วน ทำให้ไม่มืดสนิท เรียกว่า __",["เงามัว","เงามืด","เงาดำ","เงาแสง"],0,"🌫️🐶"],
+["เมื่อเลื่อนวัตถุเข้าใกล้ต้นกำเนิดแสง เงาบนฉากรับเงาจะมีขนาด __",["เล็กลง","เท่าเดิม","หายไป","ใหญ่ขึ้น"],3,"🕯️🧸"],
+["เมื่อเลื่อนวัตถุเข้าใกล้ฉากรับเงา (ห่างจากต้นกำเนิดแสง) เงาจะมีขนาด __",["เล็กลง","ใหญ่ขึ้น","เท่าเดิม","ใหญ่ที่สุด"],0,"🔦🐰"],
+["เวลาเที่ยงวัน ดวงอาทิตย์อยู่สูงเกือบตรงศีรษะ เงาของเราจะ __",["ยาวที่สุด","ไม่มีเงา","สั้นที่สุด","เอนไปทางทิศเหนือ"],2,"☀️🧒"],
+["เวลาเช้าและเวลาเย็น ดวงอาทิตย์อยู่ต่ำ เงาของเราจะ __",["ยาว","สั้นที่สุด","หายไป","เป็นสีแดง"],0,"🌅🌇"],
+["เมื่อดวงจันทร์เคลื่อนมาอยู่ระหว่างดวงอาทิตย์กับโลก จะเกิด __",["จันทรุปราคา","ฟ้าผ่า","สุริยุปราคา","น้ำขึ้นน้ำลง"],2,"🌞🌙🌍"],
+["เมื่อโลกอยู่ระหว่างดวงอาทิตย์กับดวงจันทร์ เงาของโลกทอดไปบังดวงจันทร์ จะเกิด __",["สุริยุปราคา","จันทรุปราคา","ดาวตก","ฝนดาวตก"],1,"🌍🌕"],
+["สุริยุปราคาเกิดขึ้นในวัน __",["ขึ้น 15 ค่ำ (วันเพ็ญ)","ขึ้น 8 ค่ำ","แรม 15 ค่ำ (ดวงจันทร์มืด)","แรม 8 ค่ำ"],2,"🌚🌞"],
+["จันทรุปราคาเกิดขึ้นในวัน __",["แรม 15 ค่ำ","ขึ้น 15 ค่ำ (วันเพ็ญ)","ขึ้น 1 ค่ำ","แรม 8 ค่ำ"],1,"🌕🐺"],
+["ผู้ที่อยู่ในบริเวณ __ ของดวงจันทร์บนโลก จะเห็นสุริยุปราคาเต็มดวง",["เงามัว","แสงสว่าง","เงามืด","เงาจาง"],2,"🌑🔭"],
+["ผู้ที่อยู่ในบริเวณเงามัวของดวงจันทร์บนโลก จะเห็นสุริยุปราคา __",["เต็มดวง","บางส่วน","ไม่เห็นเลย","แบบวงแหวน"],1,"🌗🌞"],
+["เมื่อดวงจันทร์อยู่ไกลโลกกว่าปกติ จะดูเล็กกว่าดวงอาทิตย์ จึงเห็นสุริยุปราคาแบบ __",["วงแหวน","เต็มดวง","บางส่วน","ไม่เห็นเลย"],0,"💍🌞"],
+["ไม่ควรดูสุริยุปราคาด้วย __ เพราะอันตรายต่อดวงตา",["แว่นกรองแสงอาทิตย์","กล้องรูเข็ม","ตาเปล่า","ฉากรับภาพ"],2,"🕶️⚠️"],
+["ขณะเกิดจันทรุปราคาเต็มดวง ดวงจันทร์มักมีสี __",["ขาวสว่าง","น้ำเงิน","เขียว","แดงส้ม"],3,"🌕🔴"],
+["ลำดับการเรียงตัวเมื่อเกิดจันทรุปราคา คือ ดวงอาทิตย์ → __ → ดวงจันทร์",["ดาวศุกร์","ดาวอังคาร","โลก","ดาวพุธ"],2,"☀️🌍🌙"]
+];
+const L="กขคง",app=document.getElementById("app");
+let i=0,score=0,tries=0,locked=false,player="",answers=[],t0=0,finished=false,dbp=null,playRef=null,cloudOK=false,chain=Promise.resolve();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>app.querySelector(s);
+
+(async()=>{try{dbp=(await window.claude?.use("db"))||null}catch(e){dbp=null}})();
+const API="https://script.google.com/macros/s/AKfycbwNRFas7OHSPn-Djqq9GTnISt-4jwV0lOceeNHVWm8cWQmTqxzVx17fBKdTqTE6WO8/exec";/* วางลิงก์ Web app ของ Google Apps Script (ลงท้าย /exec) ระหว่างเครื่องหมายคำพูด */
+const lsKey="shadow-plays";
+function localAll(){try{return JSON.parse(localStorage.getItem(lsKey)||"[]")}catch(e){return[]}}
+function localSave(r){try{const a=localAll().filter(x=>x.startedAt!==r.startedAt);a.unshift(r);localStorage.setItem(lsKey,JSON.stringify(a.slice(0,200)))}catch(e){}}
+const rec=()=>({name:player,startedAt:t0,updatedAt:Date.now(),score,answers:answers.slice(),done:finished});
+function persist(){chain=chain.then(async()=>{const r=rec();localSave(r);
+  if(API){try{await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(Object.assign({id:r.startedAt+"_"+r.name},r))});cloudOK=true}catch(e){cloudOK=false}return}
+  if(!dbp){cloudOK=false;return}
+  try{if(!playRef)playRef=await dbp.collection("plays").add(r);else await playRef.update(r);cloudOK=true}catch(e){cloudOK=false}})}
+function begin(){i=0;score=0;answers=[];finished=false;t0=Date.now();playRef=null;persist();show()}
+
+function hist(msg){
+  if(!API)return hist2();
+  app.innerHTML=`<div class="end"><h1>ประวัติการเล่น</h1><p>ใส่รหัสครูเพื่อดูประวัติของทุกคน</p><input id="pin" class="inp" type="password" inputmode="numeric" autocomplete="off" placeholder="รหัสครู"><p class="fb" id="pe" role="status">${msg||""}</p><button class="btn" id="ok">ดูประวัติ</button><p></p><button class="btn alt" id="bk">กลับ</button></div>`;
+  const go=()=>hist2($("#pin").value);
+  $("#ok").onclick=go;$("#pin").onkeydown=e=>{if(e.key==="Enter")go()};$("#bk").onclick=start;$("#pin").focus();
+}
+async function hist2(pin){
+  app.innerHTML=`<div class="end"><h1>ประวัติการเล่น</h1><p id="hs">กำลังโหลด…</p></div>`;
+  let rows,cloud=false,apiFail="";
+  if(API){try{const j=await Promise.race([fetch(API+"?pin="+encodeURIComponent(pin||"")).then(r=>r.json()),new Promise((_,x)=>setTimeout(()=>x(new Error("net")),15000))]);if(j.error)throw new Error("pin");rows=j.rows.sort((a,b)=>b.startedAt-a.startedAt);cloud=true}catch(e){rows=localAll();apiFail=e.message==="pin"?"pin":"net"}}
+  else try{let ed=false;try{ed=!!(await (await window.claude?.use("user"))?.canEdit())}catch(e){}
+    if(!dbp||!ed)throw 0;
+    const s=await Promise.race([dbp.collection("plays").orderBy("startedAt","desc").limit(300).get(),new Promise((_,j)=>setTimeout(j,10000))]);
+    rows=s.docs.map(d=>d.data());cloud=true}catch(e){rows=localAll()}
+  if(apiFail==="pin")return hist("รหัสไม่ถูกต้อง ลองอีกครั้ง");
+  const n=Q.length,wr=Array(n).fill(0);
+  rows.forEach(r=>(r.answers||[]).forEach(a=>{if(!a.ok)wr[a.q]++}));
+  const top=wr.map((c,k)=>[c,k]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,5).map(x=>`ข้อ ${x[1]+1} (${x[0]} ครั้ง)`).join(", ");
+  const fmt=t=>new Date(t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"});
+  const list=(r,ok)=>(r.answers||[]).filter(a=>a.ok===ok).map(a=>a.q+1).sort((x,y)=>x-y).join(", ")||"-";
+  app.innerHTML=`<div class="end"><h1>ประวัติการเล่น</h1>
+  <p class="sv2">${cloud?"แสดงประวัติของทุกคนที่บันทึกไว้":apiFail?"เชื่อมต่อไม่ได้ จึงแสดงเฉพาะประวัติที่เล่นบนเครื่องนี้":"แสดงเฉพาะประวัติที่เล่นบนเครื่องนี้"} · ${rows.length} รอบ</p>
+  ${top?`<p class="sv2">ข้อที่ตอบผิดบ่อย: ${top}</p>`:""}
+  <div class="tw"><table class="tb"><tr><th>เวลา</th><th>ชื่อ</th><th>คะแนนรวม</th><th>ข้อที่ถูก</th><th>ข้อที่ผิด</th><th>สถานะ</th></tr>
+  ${rows.map(r=>`<tr><td>${fmt(r.startedAt)}</td><td>${esc(String(r.name||""))}</td><td>${r.score}/${n}</td><td class="ls">${list(r,true)}</td><td class="ls">${list(r,false)}</td><td>${r.done?"จบเกม":"ยังไม่จบ"}</td></tr>`).join("")||`<tr><td colspan="6">ยังไม่มีประวัติ</td></tr>`}</table></div>
+  <p id="hs" class="sv2" role="status"></p>
+  <button class="btn" id="csv">ดาวน์โหลด CSV</button><p></p><button class="btn alt" id="back">กลับ</button></div>`;
+  $("#back").onclick=start;
+  $("#csv").onclick=async()=>{try{const d=window.claude?await claude.use("downloads"):null;
+    const cell=v=>{let t=String(v);if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+    const head=["เวลาเริ่ม","ชื่อ","คะแนน","ตอบแล้ว","จบเกม",...Q.map((_,k)=>"ข้อ "+(k+1))];
+    const line=r=>{const m={};(r.answers||[]).forEach(a=>m[a.q]=a.ok?1:0);
+      return [new Date(r.startedAt).toLocaleString("th-TH"),r.name,r.score,(r.answers||[]).length,r.done?"ใช่":"ไม่",...Q.map((_,k)=>m[k]??"")]};
+    const out=("\ufeff"+[head,...rows.map(line)].map(a=>a.map(cell).join(",")).join("\r\n"));
+    if(d)await d.save({filename:"shadow-eclipse-history.csv",data:out});else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/csv"}));a.download="shadow-eclipse-history.csv";a.click()}
+  }catch(e){$("#hs").textContent="ดาวน์โหลดไม่สำเร็จในหน้านี้"}};
+}
+
+function start(){
+  app.innerHTML=`<div class="end"><div class="toy" aria-hidden="true">🌞🌙🌍</div><h1>เกมเงาและอุปราคา</h1><p>พิมพ์ชื่อของคุณก่อนเริ่มเล่น</p><input id="nm" class="inp" maxlength="30" placeholder="ชื่อ-นามสกุล" autocomplete="off" value="${esc(player)}"><p class="fb" id="err" role="status"></p><button class="btn" id="go">เริ่มเล่น</button><p></p><button class="btn alt" id="hist">ดูประวัติการเล่น</button></div>`;
+  const go=()=>{const v=$("#nm").value.trim();if(!v){$("#err").textContent="กรุณาใส่ชื่อก่อนนะ";$("#nm").focus();return}player=v;begin()};
+  $("#go").onclick=go;$("#hist").onclick=()=>hist();$("#nm").onkeydown=e=>{if(e.key==="Enter")go()};$("#nm").focus();
+}
+
+function show(){
+  const [s,o,c,e]=Q[i],[a,b]=s.split("__");
+  locked=false;tries=0;
+  app.innerHTML=`<div class="top"><span class="badge">ข้อ ${i+1} / ${Q.length}</span><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><span class="score">⭐ ${score}</span></div>
+  <div class="toy" aria-hidden="true">${e}</div>
+  <p class="hint">ลากคำตอบไปวางในช่องว่าง (หรือแตะที่คำตอบ) · ตอบได้ข้อละ 1 ครั้งเท่านั้น</p>
+  <div class="card">${a}<span class="slot" id="slot" aria-live="polite"></span>${b}</div>
+  <div class="tray">${o.map((t,k)=>`<button class="chip" data-k="${k}">${t}</button>`).join("")}</div>
+  <p class="fb" id="fb" role="status"></p>
+  <button class="btn" id="next" hidden>${i==Q.length-1?"ดูคะแนน":"ข้อต่อไป"}</button>`;
+  $("#next").onclick=()=>{i++;i<Q.length?show():end()};
+  app.querySelectorAll(".chip").forEach(ch=>{
+    ch.onpointerdown=e=>drag(e,ch);
+    ch.onclick=e=>{if(e.detail===0)place(ch)};
+  });
+}
+
+function drag(e,ch){
+  if(locked||ch.classList.contains("used"))return;
+  const g=ch.cloneNode(true),r=ch.getBoundingClientRect(),slot=$("#slot");
+  g.classList.add("ghost");g.style.width=r.width+"px";document.body.append(g);
+  ch.classList.add("lift");ch.setPointerCapture(e.pointerId);
+  const x0=e.clientX,y0=e.clientY;let moved=false;
+  const hit=(x,y)=>{const s=slot.getBoundingClientRect(),p=30;return x>s.left-p&&x<s.right+p&&y>s.top-p&&y<s.bottom+p};
+  const mv=ev=>{g.style.left=ev.clientX-r.width/2+"px";g.style.top=ev.clientY-r.height/2+"px";
+    if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)moved=true;slot.classList.toggle("over",hit(ev.clientX,ev.clientY))};
+  const up=ev=>{ch.removeEventListener("pointermove",mv);ch.removeEventListener("pointerup",up);ch.removeEventListener("pointercancel",up);
+    g.remove();ch.classList.remove("lift");slot.classList.remove("over");
+    if(!moved||hit(ev.clientX,ev.clientY))place(ch)};
+  mv(e);
+  ch.addEventListener("pointermove",mv);ch.addEventListener("pointerup",up);ch.addEventListener("pointercancel",up);
+}
+
+function place(ch){
+  if(locked)return;
+  const k=+ch.dataset.k,[,o,c]=Q[i],slot=$("#slot"),fb=$("#fb");
+  slot.textContent=o[k];
+  if(k===c){
+    locked=true;slot.className="slot ok";ch.classList.add("used");
+    if(tries===0)score++;answers.push({q:i,k,ok:true});persist();
+    app.querySelector(".score").textContent="⭐ "+score;
+    app.querySelector(".bar i").style.width=(i+1)/Q.length*100+"%";
+    fb.textContent=tries===0?"🎉 ถูกต้อง เก่งมาก!":"✅ ถูกต้องแล้ว!";
+    $("#next").hidden=false;$("#next").focus();
+  }else{
+    answers.push({q:i,k,ok:false});persist();locked=true;ch.classList.add("wrong");app.querySelectorAll(".chip")[c].classList.add("right");
+    slot.className="slot ok";slot.textContent=o[c];
+    app.querySelector(".bar i").style.width=(i+1)/Q.length*100+"%";
+    fb.textContent="❌ ยังไม่ถูก เฉลย: “"+o[c]+"”";
+    $("#next").hidden=false;$("#next").focus();
+  }
+}
+
+function end(){finished=true;persist();
+  const p=score/Q.length,m=p>=.9?["🏆","ยอดเยี่ยมมาก!"]:p>=.7?["🌟","เก่งมาก!"]:p>=.5?["😊","ทำได้ดี ลองอีกครั้งนะ"]:["💪","สู้ ๆ ลองเล่นอีกครั้งนะ"];
+  app.innerHTML=`<div class="end"><div class="toy">${m[0]}🌞🌙🌍</div><h1>${m[1]}</h1><p>${esc(player)} ตอบถูก ${score} จาก ${Q.length} ข้อ</p><button class="btn" id="again">เล่นอีกครั้ง</button><p></p><button class="btn alt" id="chg">เปลี่ยนผู้เล่น</button><p class="sv2" id="sv"></p></div>`;
+  $("#again").onclick=begin;$("#chg").onclick=start;
+  chain.then(()=>{const n=$("#sv");if(n)n.textContent=cloudOK?"✅ บันทึกประวัติแล้ว":"ℹ️ บันทึกไว้ในเครื่องนี้เท่านั้น"});
+}
+start();
+</script>
+</body>
+</html>
